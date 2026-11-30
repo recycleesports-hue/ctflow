@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CT-Flow — мессенджер и задачи</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="login-form" class="card">
+    <h1>CT-Flow</h1>
+    <p class="muted">Закрытая система для сотрудников</p>
+    <label>Электронная почта<input name="email" type="email" required autocomplete="username"></label>
+    <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+    <div id="login-error" class="error"></div>
+    <button class="primary" type="submit">Войти</button>
+  </form>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">CT-Flow</div>
+    <nav id="nav">
+      <button data-view="chats">Чаты</button>
+      <button data-view="orders">Заказы</button>
+      <button data-view="tasks">Задачи</button>
+      <button data-view="notifications">Уведомления <span id="badge" class="badge hidden">0</span></button>
+      <button data-view="admin" id="nav-admin" class="hidden">Пользователи</button>
+    </nav>
+    <div class="me">
+      <div id="me-name"></div><div id="me-role" class="muted"></div>
+      <button id="logout" class="link">Выйти</button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

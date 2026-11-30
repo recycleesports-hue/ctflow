@@ -1,0 +1,32 @@
+# Historical test output; absolute project paths abbreviated. Not a new test run.
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: [project]/backend
+configfile: pytest.ini
+plugins: platformdirs-4.13.0, anyio-4.16.0, asyncio-1.4.1.post1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 13 items
+
+tests/test_access.py::test_login_wrong_password PASSED                   [  7%]
+tests/test_access.py::test_requires_token PASSED                         [ 15%]
+tests/test_access.py::test_only_admin_creates_users PASSED               [ 23%]
+tests/test_access.py::test_packer_cannot_create_order_or_task PASSED     [ 30%]
+tests/test_access.py::test_chat_access_only_for_members PASSED           [ 38%]
+tests/test_order_flow.py::test_order_creates_checklist_and_number PASSED [ 46%]
+tests/test_order_flow.py::test_order_requires_items_and_positive_quantity PASSED [ 53%]
+tests/test_order_flow.py::test_task_creates_linked_chat_and_notification PASSED [ 61%]
+tests/test_order_flow.py::test_visibility_for_packers PASSED             [ 69%]
+tests/test_order_flow.py::test_full_scenario_checklist_status_history PASSED [ 76%]
+tests/test_order_flow.py::test_invalid_status_transition PASSED          [ 84%]
+tests/test_realtime.py::test_websocket_delivers_message_and_notification PASSED [ 92%]
+tests/test_realtime.py::test_websocket_rejects_bad_token PASSED          [100%]
+
+=============================== warnings summary ===============================
+tests/test_realtime.py:4
+  [project]/backend/tests/test_realtime.py:4: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 13 passed, 1 warning in 27.00s ========================
+rc=0
